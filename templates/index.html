@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Geo.ai - Soil Health Advisor</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        h1 { color: #28a745; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input[type="text"], select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        input[type="submit"] { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px; }
+        .advice-box { background-color: #f8f9fa; border: 1px dashed #ced4da; padding: 15px; margin-top: 20px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>🌱 Geo.ai: AI-Powered Soil Health Advisor</h1>
+    <p>Simulate land parameters to get hyper-local regenerative agriculture advice.</p>
+    
+    <form method="POST" action="/">
+        <label for="ndvi">Simulated NDVI (Vegetation Index):</label>
+        <input type="text" id="ndvi" name="ndvi" required placeholder="e.g., 0.35 (Low Health) or 0.80 (High Health)">
+
+        <label for="county">Kenyan County:</label>
+        <select id="county" name="county" required>
+            <option value="">-- Select County --</option>
+            <option value="Baringo">Baringo (ASAL)</option>
+            <option value="Embu">Embu (Highlands)</option>
+            <option value="Garissa">Garissa (ASAL)</option>
+            <option value="Homa Bay">Homa Bay (Lake Endemic)</option>
+            <option value="Isiolo">Isiolo (ASAL)</option>
+            <option value="Kajiado">Kajiado (ASAL)</option>
+            <option value="Kakamega">Kakamega (Highlands)</option>
+            <option value="Kakuma">Kakuma (ASAL)</option>
+            <option value="Kakamega">Kakamega (Highlands)</option>
+            <option value="Kilifi">Kilifi (Coastal)</option>
+            <option value="Kitui">Kitui (ASAL)</option>
+            <option value="Kwale">Kwale (Coastal)</option>
+            <option value="Laikipia">Laikipia (Highlands)</option>
+            <option value="Lamu">Lamu (Coastal)</option>
+            <option value="Machakos">Machakos (ASAL)</option>
+            <option value="Makueni">Makueni (ASAL)</option>
+            <option value="Mandera">Mandera (ASAL)</option>
+            <option value="Marsabit">Marsabit (ASAL)</option>
+            <option value="Migori">Migori (Lake Endemic)</option>
+            <option value="Kisumu">Kisumu (Lake Endemic)</option>
+            <option value="Meru">Meru (Highlands)</option>
+            <option value="Mombasa">Mombasa (Coastal)</option>
+            <option value="Nairobi">Nairobi (Urban)</option>
+            <option value="Nakuru">Nakuru (Highlands)</option>
+            <option value="Narok">Narok (ASAL)</option>
+            <option value="Nyamira">Nyamira (Highlands)</option>
+            <option value="Nyeri">Nyeri (Highlands)</option>
+            <option value="Samburu">Samburu (ASAL)</option>
+            <option value="Siaya">Siaya (Lake Endemic)</option>
+            <option value="Taita Taveta">Taita Taveta (Coastal)</option>
+            <option value="Turkana">Turkana (ASAL)</option>
+            <option value="Uasin Gishu">Uasin Gishu (Highlands)</option>
+            <option value="Vihiga">Vihiga (Highlands)</option>
+            <option value="Wajir">Wajir (ASAL)</option>
+            <option value="West Pokot">West Pokot (ASAL)</option>
+            <option value="Other">Other</option>
+        </select>
+        
+        <input type="submit" value="Get Advice">
+    </form>
+    
+    {% if score and advice %}
+        <hr>
+        <h2>Analysis Results</h2>
+        <p><strong>Soil Health Score:</strong> {{ score }} / 100</p>
+        <p><strong>Problem Statement:</strong> {{ problem_statement }}</p>
+        
+        <h3>Geo.ai Regenerative Advice:</h3>
+        <div class="advice-box">{{ advice }}</div>
+    {% endif %}
+
+</body>
+</html>
